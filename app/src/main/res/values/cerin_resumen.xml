@@ -1,0 +1,12 @@
+<resources>
+    <string name="resumen_subtitulo">Resumen de los reportes cargados</string>
+    <string name="resumen_cargados">Reportes cargados</string>
+    <string name="resumen_en_curso">En curso</string>
+    <string name="resumen_finalizados">Finalizados</string>
+    <string name="resumen_prioritarios">Prioridad alta o urgente</string>
+    <string name="resumen_reciente">Reporte más reciente</string>
+    <string name="resumen_sin_valor">—</string>
+    <string name="resumen_parcial">Resumen parcial de los reportes cargados. Abre el historial para consultar los anteriores.</string>
+    <string name="resumen_consulta">Los cambios se consultan al abrir esta pantalla o pulsar Actualizar.</string>
+    <string name="resumen_sin_ubicacion">Ubicación no registrada</string>
+</resources>

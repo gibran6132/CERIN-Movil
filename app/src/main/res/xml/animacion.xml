@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:motion="http://schemas.android.com/apk/res-auto">
+
+    <!-- Define la duración y la acción (arrastre a la derecha) -->
+    <Transition
+        motion:constraintSetEnd="@+id/end"
+        motion:constraintSetStart="@id/start"
+        motion:duration="350">
+
+        <!-- Habilita deslizar desde el borde izquierdo para abrir -->
+        <OnSwipe
+            motion:dragDirection="dragRight"
+            motion:touchAnchorId="@+id/vistaPrincipal"
+            motion:touchAnchorSide="left" />
+    </Transition>
+
+    <!-- Estado Inicial: El menú está oculto y la vista principal ocupa toda la pantalla -->
+    <ConstraintSet android:id="@+id/start">
+        <Constraint
+            android:id="@+id/vistaPrincipal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="parent">
+            <!-- Bordes cuadrados por defecto -->
+            <CustomAttribute
+                motion:attributeName="radius"
+                motion:customDimension="0dp" />
+        </Constraint>
+    </ConstraintSet>
+
+    <!-- Estado Final: La vista principal empujada a la derecha revelando los botones -->
+    <ConstraintSet android:id="@+id/end">
+        <Constraint
+            android:id="@+id/vistaPrincipal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:translationX="250dp"
+            android:scaleX="0.85"
+            android:scaleY="0.85"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="parent">
+            <!-- Bordes redondeados para efecto estético 3D -->
+            <CustomAttribute
+                motion:attributeName="radius"
+                motion:customDimension="24dp" />
+        </Constraint>
+    </ConstraintSet>
+
+</MotionScene>

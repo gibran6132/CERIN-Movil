@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginVertical="6dp" android:clickable="true" android:focusable="true"
+    app:cardBackgroundColor="@color/white" app:cardCornerRadius="16dp" app:cardElevation="0dp"
+    app:strokeColor="@color/cerin_border" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/tvReporteFolio" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textColor="@color/principal" android:textStyle="bold" android:textSize="15sp" />
+            <TextView android:id="@+id/tvReportePrioridad" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/cerin_secondary" android:textSize="12sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvReporteDescripcion" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:textColor="@color/cerin_text" android:textSize="18sp"
+            android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
+        <TextView android:id="@+id/tvReporteFecha" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textColor="@color/cerin_secondary" android:textSize="12sp" />
+        <TextView android:id="@+id/tvReporteEstado" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textColor="@color/cerin_text" android:textStyle="bold" android:textSize="13sp" />
+        <TextView android:id="@+id/tvReporteAsignacion" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textColor="@color/cerin_secondary" android:textSize="12sp" android:visibility="gone" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/historial_ver_detalle"
+            android:textColor="@color/botones" android:textStyle="bold" android:textSize="13sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

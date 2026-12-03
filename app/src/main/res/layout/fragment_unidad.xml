@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/cerin_surface" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/unidad_titulo" android:textSize="26sp" android:textStyle="bold"
+            android:textColor="@color/principal" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="@string/unidad_instrucciones"
+            android:textSize="15sp" android:textColor="@color/cerin_secondary" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="1dp"
+            app:strokeColor="@color/cerin_border" app:cardBackgroundColor="@color/white">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/tvNombreUnidad" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/unidad_cargando"
+                    android:textColor="@color/cerin_text" android:textSize="21sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvEstadoUnidad" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:textColor="@color/principal" android:textSize="16sp" />
+                <TextView android:id="@+id/tvEstadoServicio" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                    android:text="@string/unidad_fuera_servicio" android:textColor="@color/cerin_secondary"
+                    android:accessibilityLiveRegion="polite" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnServicioUnidad"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="52dp" android:layout_marginTop="16dp"
+                    android:text="@string/unidad_entrar_servicio" android:textAllCaps="false"
+                    android:enabled="false" android:backgroundTint="@color/botones"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnVerAtencion"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:layout_marginTop="20dp" android:visibility="gone"
+            android:text="@string/unidad_ver_atencion" android:textAllCaps="false"
+            android:backgroundTint="@color/principal" app:cornerRadius="12dp" />
+        <TextView android:id="@+id/tvMensajeUnidad" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:textColor="@color/cerin_secondary" android:textSize="14sp"
+            android:accessibilityLiveRegion="polite" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

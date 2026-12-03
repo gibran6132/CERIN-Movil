@@ -1,0 +1,16 @@
+<resources>
+    <string name="unidad_titulo">Mi unidad</string>
+    <string name="unidad_instrucciones">Activa tu turno para responder a la central y recibir asignaciones.</string>
+    <string name="unidad_cargando">Consultando unidad…</string>
+    <string name="unidad_fuera_servicio">Ubicación detenida</string>
+    <string name="unidad_entrar_servicio">Entrar en servicio</string>
+    <string name="unidad_ver_atencion">Ver emergencia asignada</string>
+    <string name="atencion_titulo">Atención de emergencia</string>
+    <string name="atencion_abrir_mapa">Abrir ubicación en mapas</string>
+    <string name="atencion_cargando">Consultando emergencia…</string>
+    <string name="unidad_notificacion_titulo">CERIN · Unidad en servicio</string>
+    <string name="unidad_notificacion_texto">Esperando solicitudes de ubicación y asignaciones</string>
+    <string name="unidad_permiso_titulo">Ubicación durante el turno</string>
+    <string name="unidad_permiso_mensaje">CERIN necesita tu ubicación para que la central pueda encontrar una unidad cercana. Solo se compartirá durante el turno y podrás detenerla al salir de servicio.</string>
+    <string name="unidad_rechazar">No puedo atender esta emergencia</string>
+</resources>

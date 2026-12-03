@@ -1,0 +1,33 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "Ticket",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "operadorID",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "emergencia",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "unidadID",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha",
+          "order": "DESCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

@@ -1,0 +1,345 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    function perfilPropio(operadorID) {
+      return operadorID == idPerfil()
+        && get(/databases/$(database)/documents/usuarios/$(operadorID)).data.correo
+          == request.auth.token.email;
+    }
+
+    function idAccesoCorreo(correo) {
+      return 'acceso_' + correo.lower().replace('%', '%25').replace('/', '%2f');
+    }
+    function accesoDeSesion() {
+      let accesoID = idAccesoCorreo(request.auth.token.email);
+      return exists(/databases/$(database)/documents/accesos/$(accesoID))
+        ? get(/databases/$(database)/documents/accesos/$(accesoID)).data
+        : get(/databases/$(database)/documents/accesos/$(request.auth.uid)).data;
+    }
+    function idPerfil() {
+      return accesoDeSesion().usuarioID;
+    }
+    function perfil() {
+      return get(/databases/$(database)/documents/usuarios/$(idPerfil())).data;
+    }
+    function identidadValida(acceso, datos) {
+      return autenticado() && acceso.get('uid', request.auth.uid) == request.auth.uid
+        && datos.correo == request.auth.token.email;
+    }
+    function vinculado() {
+      let acceso = accesoDeSesion();
+      let datos = get(/databases/$(database)/documents/usuarios/$(acceso.usuarioID)).data;
+      return identidadValida(acceso, datos);
+    }
+    function central() {
+      let acceso = accesoDeSesion();
+      let datos = get(/databases/$(database)/documents/usuarios/$(acceso.usuarioID)).data;
+      return identidadValida(acceso, datos) && datos.rol in ['administrador', 'operador'];
+    }
+    function miUnidad(unidadID) {
+      let acceso = accesoDeSesion();
+      let datos = get(/databases/$(database)/documents/usuarios/$(acceso.usuarioID)).data;
+      return identidadValida(acceso, datos) && datos.rol == 'unidad' && datos.unidadID == unidadID;
+    }
+    function servicioValido(tipo) {
+      return tipo in ['policia', 'ambulancia', 'bomberos'];
+    }
+    function terminal(estado) {
+      return estado in ['finalizada', 'rechazada', 'cancelada'];
+    }
+    function unidadDespues(unidadID) {
+      return getAfter(/databases/$(database)/documents/unidades/$(unidadID)).data;
+    }
+    function asignacionDespues(asignacionID) {
+      return getAfter(/databases/$(database)/documents/emergencia/$(asignacionID)).data;
+    }
+    function ubicacionReciente(datos) {
+      return datos.ubicacion is latlng
+        && datos.fechaCaptura is timestamp && datos.fechaUbicacion is timestamp
+        && datos.fechaCaptura <= request.time && datos.fechaUbicacion <= request.time
+        && datos.fechaCaptura >= request.time - duration.value(120, 's')
+        && datos.fechaUbicacion >= request.time - duration.value(120, 's')
+        && datos.precisionMetros is number && datos.precisionMetros >= 0 && datos.precisionMetros <= 100;
+    }
+
+
+    // Un alta no puede crear administradores ni modificar perfiles existentes.
+    function administrador() {
+      let acceso = accesoDeSesion();
+      let datos = get(/databases/$(database)/documents/usuarios/$(acceso.usuarioID)).data;
+      return identidadValida(acceso, datos) && datos.rol == 'administrador';
+    }
+    function datosAltaValidos(datos) {
+      return datos.nombre is string && datos.nombre.size() > 0 && datos.nombre.size() <= 120
+        && datos.nombreUnidad is string && datos.nombreUnidad.size() > 0 && datos.nombreUnidad.size() <= 80
+        && datos.correo is string && datos.correo.size() > 3 && datos.correo.size() <= 254
+        && servicioValido(datos.tipo);
+    }
+    function altaCompleta(altaID) {
+      let alta = getAfter(/databases/$(database)/documents/altasUnidades/$(altaID)).data;
+      let usuarioID = 'usuario_' + altaID;
+      let usuario = getAfter(/databases/$(database)/documents/usuarios/$(usuarioID)).data;
+      let acceso = getAfter(/databases/$(database)/documents/accesos/$(idAccesoCorreo(alta.correo))).data;
+      let unidad = getAfter(/databases/$(database)/documents/unidades/$(altaID)).data;
+      return altaID is string && altaID.size() > 0 && altaID.size() <= 128
+        && alta.estado == 'completada' && alta.creadoPorUID == request.auth.uid
+        && alta.uid is string && alta.uid.size() > 0 && alta.uid.size() <= 128
+        && datosAltaValidos(alta)
+        && usuario.keys().hasAll(['nombre', 'correo', 'rol', 'unidadID'])
+        && usuario.keys().hasOnly(['nombre', 'correo', 'rol', 'unidadID'])
+        && usuario.nombre == alta.nombre && usuario.correo == alta.correo
+        && usuario.rol == 'unidad' && usuario.unidadID == altaID
+        && acceso.keys().hasAll(['usuarioID', 'uid']) && acceso.keys().hasOnly(['usuarioID', 'uid'])
+        && acceso.usuarioID == usuarioID && acceso.uid == alta.uid
+        && unidad.keys().hasAll(['nombre', 'tipo', 'estado', 'asignacionActivaID'])
+        && unidad.keys().hasOnly(['nombre', 'tipo', 'estado', 'asignacionActivaID'])
+        && unidad.nombre == alta.nombreUnidad && unidad.tipo == alta.tipo
+        && unidad.estado == 'fuera_de_servicio' && unidad.asignacionActivaID == null;
+    }
+    function altaParaUsuario(usuarioID) {
+      let usuario = getAfter(/databases/$(database)/documents/usuarios/$(usuarioID)).data;
+      return usuarioID == 'usuario_' + usuario.unidadID && altaCompleta(usuario.unidadID);
+    }
+
+    match /altasUnidades/{altaID} {
+      allow get, list: if administrador();
+      allow create: if administrador()
+        && request.resource.data.keys().hasAll(['nombre', 'correo', 'nombreUnidad', 'tipo', 'creadoPorUID', 'fecha', 'estado'])
+        && request.resource.data.keys().hasOnly(['nombre', 'correo', 'nombreUnidad', 'tipo', 'creadoPorUID', 'fecha', 'estado'])
+        && datosAltaValidos(request.resource.data)
+        && altaID == request.resource.data.nombreUnidad
+        && request.resource.data.creadoPorUID == request.auth.uid
+        && request.resource.data.fecha == request.time
+        && request.resource.data.estado == 'pendiente';
+      allow update: if administrador() && resource.data.estado == 'pendiente'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'uid'])
+        && altaCompleta(altaID);
+      allow delete: if false;
+    }
+
+    match /accesos/{accesoID} {
+      allow get: if (autenticado() && (request.auth.uid == accesoID
+        || accesoID == idAccesoCorreo(request.auth.token.email))) || administrador();
+      allow create: if administrador()
+        && accesoID == idAccesoCorreo(getAfter(/databases/$(database)/documents/usuarios/$(request.resource.data.usuarioID)).data.correo)
+        && altaParaUsuario(request.resource.data.usuarioID);
+      allow update, delete, list: if false;
+    }
+
+    function generarFolio(numero) {
+      return 'emergencia' + (numero < 10 ? '00' : (numero < 100 ? '0' : '')) + string(numero);
+    }
+
+    match /usuarios/{usuarioId} {
+      allow create: if administrador() && altaParaUsuario(usuarioId);
+      allow update, delete: if false;
+      allow get, list: if (autenticado() && resource.data.correo == request.auth.token.email) || administrador();
+    }
+
+    match /contadores/tickets {
+      // Inicializar este documento manualmente en la consola de Firebase.
+      allow get: if central();
+      allow update: if central()
+        && request.resource.data.keys().hasOnly(['ultimoNumero', 'ultimoId'])
+        && request.resource.data.ultimoNumero is int
+        && request.resource.data.ultimoNumero == resource.data.ultimoNumero + 1
+        && request.resource.data.ultimoId == generarFolio(request.resource.data.ultimoNumero)
+        && !exists(/databases/$(database)/documents/Ticket/$(request.resource.data.ultimoId))
+        && getAfter(/databases/$(database)/documents/Ticket/$(request.resource.data.ultimoId)).data.id
+          == request.resource.data.ultimoId
+        && perfilPropio(getAfter(/databases/$(database)/documents/Ticket/$(request.resource.data.ultimoId)).data.operadorID);
+    }
+
+    // Compatibilidad con reservas antiguas cuya ACL no se migró.
+    function asignacionActivaDelReporte(asignacionID, unidadID, ticketID) {
+      let asignacion = get(/databases/$(database)/documents/emergencia/$(asignacionID)).data;
+      return asignacion.unidadID == unidadID && asignacion.emergenciaID == ticketID
+        && asignacion.estado in ['pendiente', 'aceptada', 'en_camino', 'en_sitio'];
+    }
+    function reporteActivoDeMiUnidad(ticketID) {
+      let unidadID = perfil().unidadID;
+      let unidad = get(/databases/$(database)/documents/unidades/$(unidadID)).data;
+      let asignacionID = unidad.get('asignacionActivaID', null);
+      return asignacionID is string && asignacionID.size() > 0
+        && unidad.estado in ['reservada', 'ocupada']
+        && asignacionActivaDelReporte(asignacionID, unidadID, ticketID);
+    }
+
+    match /Ticket/{ticketId} {
+      // Historial global para central; las unidades consultan sus asignaciones.
+      allow list: if central() && request.query.limit <= 21;
+      allow get: if central() || (vinculado() && perfil().rol == 'unidad'
+        && (exists(/databases/$(database)/documents/Ticket/$(ticketId)/unidadesAutorizadas/$(perfil().unidadID))
+          || reporteActivoDeMiUnidad(ticketId)));
+      allow create: if central()
+        && request.resource.data.keys().hasAll([
+          'id', 'descripcion', 'tipo', 'prioridad', 'nombreReportante',
+          'telefono', 'referencias', 'direccion', 'ubicacion', 'estado', 'operadorID', 'fecha'
+        ])
+        && (!('servicios' in request.resource.data) || (
+          request.resource.data.servicios is list
+          && request.resource.data.servicios.size() > 0
+          && request.resource.data.servicios.size() <= 3
+          && request.resource.data.servicios.toSet().hasOnly(['policia', 'ambulancia', 'bomberos'])))
+        && request.resource.data.keys().hasOnly([
+          'id', 'descripcion', 'tipo', 'prioridad', 'nombreReportante',
+          'telefono', 'referencias', 'direccion', 'ubicacion', 'estado', 'operadorID', 'fecha', 'servicios'
+        ])
+        && request.resource.data.id == ticketId
+        && perfilPropio(request.resource.data.operadorID)
+        && request.resource.data.estado == 'recibida'
+        && request.resource.data.fecha == request.time
+        && request.resource.data.ubicacion is latlng
+        && request.resource.data.descripcion is string
+        && request.resource.data.descripcion.size() > 0
+        && request.resource.data.descripcion.size() <= 2000
+        && request.resource.data.nombreReportante is string
+        && request.resource.data.nombreReportante.size() <= 120
+        && request.resource.data.telefono is string
+        && request.resource.data.telefono.size() <= 30
+        && request.resource.data.referencias is string
+        && request.resource.data.referencias.size() <= 300
+        && request.resource.data.direccion is string
+        && request.resource.data.direccion.size() > 0
+        && request.resource.data.direccion.size() <= 300
+        && request.resource.data.tipo in ['incendio', 'accidente', 'medica', 'rescate', 'fuga de gas', 'otra']
+        && request.resource.data.prioridad in ['baja', 'media', 'alta', 'muy urgente']
+        && getAfter(/databases/$(database)/documents/contadores/tickets).data.ultimoId == ticketId
+        && getAfter(/databases/$(database)/documents/contadores/tickets).data.ultimoNumero
+          == get(/databases/$(database)/documents/contadores/tickets).data.ultimoNumero + 1
+        && ticketId == generarFolio(getAfter(/databases/$(database)/documents/contadores/tickets).data.ultimoNumero);
+
+      match /unidadesAutorizadas/{unidadID} {
+        allow get: if central() || miUnidad(unidadID);
+        allow create, update: if central()
+          && request.resource.data.keys().hasOnly(['asignacionID'])
+          && asignacionDespues(request.resource.data.asignacionID).emergenciaID == ticketId
+          && asignacionDespues(request.resource.data.asignacionID).unidadID == unidadID
+          && asignacionDespues(request.resource.data.asignacionID).fecha == request.time;
+      }
+      match /despachos/{tipoServicio} {
+        allow get, list: if central();
+        allow create, update: if central() && servicioValido(tipoServicio)
+          && request.resource.data.keys().hasOnly(['asignacionID'])
+          && (!exists(/databases/$(database)/documents/Ticket/$(ticketId)/despachos/$(tipoServicio))
+            || terminal(get(/databases/$(database)/documents/emergencia/$(resource.data.asignacionID)).data.estado))
+          && asignacionDespues(request.resource.data.asignacionID).emergenciaID == ticketId
+          && asignacionDespues(request.resource.data.asignacionID).tipoServicio == tipoServicio
+          && asignacionDespues(request.resource.data.asignacionID).estado == 'pendiente'
+          && asignacionDespues(request.resource.data.asignacionID).fecha == request.time;
+      }
+    }
+
+    match /solicitudesUbicacion/{tipoServicio} {
+      allow get: if central() || (vinculado() && perfil().rol == 'unidad'
+        && get(/databases/$(database)/documents/unidades/$(perfil().unidadID)).data.tipo == tipoServicio);
+      allow create, update: if central() && servicioValido(tipoServicio)
+        && request.resource.data.keys().hasOnly(['fecha', 'solicitudID', 'vigenteHasta'])
+        && request.resource.data.solicitudID is string
+        && request.resource.data.solicitudID.size() > 0 && request.resource.data.solicitudID.size() <= 80
+        && request.resource.data.fecha == request.time
+        && request.resource.data.vigenteHasta > request.time
+        && request.resource.data.vigenteHasta <= request.time + duration.value(35, 's');
+    }
+
+    match /unidades/{unidadID} {
+      allow create: if administrador() && altaCompleta(unidadID);
+      allow get: if central() || miUnidad(unidadID);
+      allow list: if central();
+      allow update: if cambioUbicacion() || cambioTurno() || reservaCentral() || cambioAsignacion();
+
+      function cambioUbicacion() {
+        return miUnidad(unidadID) && resource.data.estado in ['disponible', 'reservada', 'ocupada']
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['ubicacion', 'fechaCaptura', 'fechaUbicacion', 'precisionMetros'])
+          && request.resource.data.fechaUbicacion == request.time
+          && ubicacionReciente(request.resource.data);
+      }
+      function cambioTurno() {
+        return miUnidad(unidadID) && resource.data.asignacionActivaID == null
+          && resource.data.estado in ['disponible', 'fuera_de_servicio']
+          && request.resource.data.estado in ['disponible', 'fuera_de_servicio']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']);
+      }
+      function reservaCentral() {
+        let nueva = request.resource.data;
+        let asignacion = asignacionDespues(nueva.asignacionActivaID);
+        return central() && resource.data.estado == 'disponible' && resource.data.asignacionActivaID == null
+          && ubicacionReciente(resource.data)
+          && nueva.diff(resource.data).affectedKeys().hasOnly(['estado', 'asignacionActivaID'])
+          && nueva.estado == 'reservada' && asignacion.unidadID == unidadID
+          && asignacion.tipoServicio == resource.data.tipo
+          && asignacion.estado == 'pendiente' && asignacion.fecha == request.time;
+      }
+      function cambioAsignacion() {
+        let anterior = get(/databases/$(database)/documents/emergencia/$(resource.data.asignacionActivaID)).data;
+        let nueva = asignacionDespues(resource.data.asignacionActivaID);
+        return (central() || miUnidad(unidadID))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'asignacionActivaID'])
+          && anterior.unidadID == unidadID && nueva.fechaActualizacion == request.time
+          && anterior.estado != nueva.estado
+          && ((terminal(nueva.estado) && request.resource.data.estado == 'disponible'
+            && request.resource.data.asignacionActivaID == null)
+          || (nueva.estado == 'aceptada' && request.resource.data.estado == 'ocupada'
+            && request.resource.data.asignacionActivaID == resource.data.asignacionActivaID));
+      }
+    }
+
+    match /emergencia/{asignacionID} {
+      allow list: if request.query.limit <= 21 && (central() || miUnidad(resource.data.unidadID));
+      allow get: if central() || miUnidad(resource.data.unidadID);
+      allow create: if central() && asignacionValida();
+      allow update: if cambioEstadoValido();
+
+      function asignacionValida() {
+        let datos = request.resource.data;
+        let unidad = get(/databases/$(database)/documents/unidades/$(datos.unidadID)).data;
+        let reporte = get(/databases/$(database)/documents/Ticket/$(datos.emergenciaID)).data;
+        return datos.keys().hasAll(['emergenciaID', 'unidadID', 'tipoServicio', 'estado', 'fecha', 'fechaActualizacion', 'fechaVencimiento'])
+          && datos.keys().hasOnly(['emergenciaID', 'unidadID', 'tipoServicio', 'estado', 'fecha', 'fechaActualizacion', 'fechaVencimiento'])
+          && servicioValido(datos.tipoServicio) && datos.tipoServicio == unidad.tipo
+          && (!('servicios' in reporte) || datos.tipoServicio in reporte.servicios)
+          && !(reporte.estado in ['resuelta', 'cancelada', 'finalizada'])
+          && unidad.estado == 'disponible' && unidad.asignacionActivaID == null && ubicacionReciente(unidad)
+          && datos.estado == 'pendiente' && datos.fecha == request.time && datos.fechaActualizacion == request.time
+          && datos.fechaVencimiento > request.time && datos.fechaVencimiento <= request.time + duration.value(65, 's')
+          && unidadDespues(datos.unidadID).asignacionActivaID == asignacionID
+          && unidadDespues(datos.unidadID).estado == 'reservada'
+          && getAfter(/databases/$(database)/documents/Ticket/$(datos.emergenciaID)/despachos/$(datos.tipoServicio)).data.asignacionID == asignacionID
+          && getAfter(/databases/$(database)/documents/Ticket/$(datos.emergenciaID)/unidadesAutorizadas/$(datos.unidadID)).data.asignacionID == asignacionID;
+      }
+      function cambioEstadoValido() {
+        let datos = request.resource.data;
+        let unidad = get(/databases/$(database)/documents/unidades/$(resource.data.unidadID)).data;
+        return datos.diff(resource.data).affectedKeys().hasOnly(['estado', 'fechaActualizacion', 'aceptadaPorUID'])
+          && datos.fechaActualizacion == request.time
+          && unidad.asignacionActivaID == asignacionID
+          && ((central() && resource.data.estado == 'pendiente' && datos.estado == 'cancelada'
+              && datos.get('aceptadaPorUID', null) == resource.data.get('aceptadaPorUID', null))
+            || (miUnidad(resource.data.unidadID) && transicionMovil(datos)))
+          && ((terminal(datos.estado) && unidadDespues(resource.data.unidadID).asignacionActivaID == null
+            && unidadDespues(resource.data.unidadID).estado == 'disponible')
+            || (!terminal(datos.estado) && unidadDespues(resource.data.unidadID).asignacionActivaID == asignacionID
+              && unidadDespues(resource.data.unidadID).estado == 'ocupada'));
+      }
+      function transicionMovil(datos) {
+        return (resource.data.estado == 'pendiente' && resource.data.fechaVencimiento > request.time
+            && ((datos.estado == 'aceptada' && datos.aceptadaPorUID == request.auth.uid)
+              || (datos.estado == 'rechazada' && !('aceptadaPorUID' in datos))))
+          || (datos.get('aceptadaPorUID', null) == resource.data.get('aceptadaPorUID', null)
+            && ((resource.data.estado == 'aceptada' && datos.estado == 'en_camino')
+              || (resource.data.estado == 'en_camino' && datos.estado == 'en_sitio')
+              || (resource.data.estado == 'en_sitio' && datos.estado == 'finalizada')));
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

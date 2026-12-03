@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizAtencion" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@color/principal">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="20dp" android:text="@string/atencion_titulo"
+        android:textColor="@color/white" android:textSize="24sp" android:textStyle="bold" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:background="@color/cerin_surface">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <TextView android:id="@+id/tvAtencionEstado" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/principal"
+                android:textSize="18sp" android:textStyle="bold" android:accessibilityLiveRegion="polite" />
+            <TextView android:id="@+id/tvAtencionFolio" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                android:textColor="@color/cerin_secondary" android:textSize="14sp" />
+            <TextView android:id="@+id/tvAtencionTipo" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:textColor="@color/cerin_text" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvAtencionPrioridad" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:background="@drawable/bg_prioridad_alerta" android:padding="10dp"
+                android:textColor="#A84622" />
+            <TextView android:id="@+id/tvAtencionDescripcion" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                android:textColor="@color/cerin_text" android:textSize="17sp" />
+            <TextView android:id="@+id/tvAtencionDatos" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                android:textColor="@color/cerin_secondary" android:textSize="16sp"
+                android:lineSpacingExtra="6dp" android:textIsSelectable="true" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAbrirUbicacion"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="@string/atencion_abrir_mapa"
+                android:textAllCaps="false" android:enabled="false" app:cornerRadius="12dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/white" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/tvMensajeAtencion" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/atencion_cargando"
+            android:textColor="@color/cerin_secondary" android:accessibilityLiveRegion="polite" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCambiarEstado"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:layout_marginTop="8dp"
+            android:text="@string/atencion_cargando" android:textAllCaps="false"
+            android:enabled="false" android:backgroundTint="@color/botones" app:cornerRadius="14dp" />
+    </LinearLayout>
+</LinearLayout>

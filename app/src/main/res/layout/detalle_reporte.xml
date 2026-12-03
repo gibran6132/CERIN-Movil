@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/white">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/historial_detalle" android:textSize="24sp" android:textStyle="bold"
+            android:textColor="@color/principal" android:accessibilityHeading="true" />
+        <TextView android:id="@+id/detalleFolio" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detalleDescripcion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detalleEstado" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detallePrioridad" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detalleTipo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detalleFecha" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detalleUbicacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detalleOperador" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+<TextView android:id="@+id/detalleAsignacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/cerin_text" android:textIsSelectable="true" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrarDetalle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="24dp"
+            android:text="@string/reporte_cerrar_detalle" android:backgroundTint="@color/botones" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

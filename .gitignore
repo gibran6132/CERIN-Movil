@@ -1,0 +1,31 @@
+*.iml
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+.DS_Store
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Configuración local y credenciales
+google-services.json
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json
+*-firebase-adminsdk-*.json
+
+# Archivos generados y documentación de trabajo local
+*.log
+*.docx
+*.mp4
+*.apk
+*.aab
+~$*

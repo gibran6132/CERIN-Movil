@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="20dp"
+    android:background="@color/cerin_surface">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/historial_etiqueta" android:textSize="11sp" android:textStyle="bold"
+        android:letterSpacing="0.08" android:textColor="@color/principal" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:text="@string/historial_titulo" android:textSize="26sp" android:textStyle="bold"
+        android:textColor="@color/cerin_text" android:accessibilityHeading="true" />
+    <TextView android:id="@+id/tvAlcanceHistorial" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:text="@string/historial_subtitulo"
+        android:textSize="14sp" android:textColor="@color/cerin_secondary" />
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox" android:layout_marginTop="16dp"
+        android:hint="@string/historial_buscar" app:boxBackgroundColor="@color/white"
+        app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp" app:startIconDrawable="@android:drawable/ic_menu_search" app:endIconMode="clear_text">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtBuscarReporte"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" android:maxLines="1" android:imeOptions="actionDone" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.chip.ChipGroup android:id="@+id/filtrosHistorial" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp" app:singleSelection="true" app:selectionRequired="true">
+        <com.google.android.material.chip.Chip android:id="@+id/filtroTodos"
+    style="@style/Widget.MaterialComponents.Chip.Choice" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:text="@string/historial_todos" android:checkable="true" android:checked="true"
+    android:textColor="@color/cerin_text" app:chipBackgroundColor="@color/cerin_chip_background"
+    app:chipStrokeColor="@color/cerin_border" app:chipStrokeWidth="1dp" />
+        <com.google.android.material.chip.Chip android:id="@+id/filtroEnCurso"
+    style="@style/Widget.MaterialComponents.Chip.Choice" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:text="@string/historial_en_curso" android:checkable="true" android:checked="false"
+    android:textColor="@color/cerin_text" app:chipBackgroundColor="@color/cerin_chip_background"
+    app:chipStrokeColor="@color/cerin_border" app:chipStrokeWidth="1dp" />
+        <com.google.android.material.chip.Chip android:id="@+id/filtroFinalizados"
+    style="@style/Widget.MaterialComponents.Chip.Choice" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:text="@string/historial_finalizados" android:checkable="true" android:checked="false"
+    android:textColor="@color/cerin_text" app:chipBackgroundColor="@color/cerin_chip_background"
+    app:chipStrokeColor="@color/cerin_border" app:chipStrokeWidth="1dp" />
+    </com.google.android.material.chip.ChipGroup>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/tvCantidadReportes" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:textColor="@color/cerin_secondary" android:textSize="12sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnActualizarHistorial"
+            style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="@string/historial_actualizar" android:minHeight="48dp" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/progresoHistorial" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="4dp" android:indeterminate="true" />
+    <TextView android:id="@+id/tvEstadoHistorial" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingVertical="12dp" android:text="@string/historial_cargando" android:textSize="14sp"
+        android:textColor="@color/cerin_secondary" android:accessibilityLiveRegion="polite" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerViewRecientes"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:clipToPadding="false" android:paddingBottom="12dp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnMasReportes"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+        android:layout_marginBottom="12dp" android:text="@string/historial_mas" android:visibility="gone" />
+</LinearLayout>

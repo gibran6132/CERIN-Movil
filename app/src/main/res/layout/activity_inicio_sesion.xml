@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    tools:context=".InicioSesion">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/principal"
+                android:paddingTop="55dp">
+
+                <ImageView
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:src="@drawable/logo_cerin"
+                    android:contentDescription="@string/logo_cerin_desc"
+                    android:layout_gravity="center_horizontal"
+                    /><!--LogoCERIN-->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cerin_header_title"
+                    android:textSize="20sp"
+                    android:textColor="#FAFAFA"
+                    android:textStyle="bold"
+                    android:textAlignment="center"/>
+
+            </LinearLayout><!--CuadroColor-->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingTop="5dp"
+                android:paddingBottom="190dp">
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
+                    android:layout_marginTop="32dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="4dp"
+                    app:cardUseCompatPadding="true"
+                    app:cardBackgroundColor="#F4F6F8">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="4dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="15dp"
+                            android:text="@string/iniciar_sesion_title"
+                            android:textStyle="bold"
+                            android:textSize="30sp"
+                            android:textAlignment="center"
+                            android:textColor="@color/black"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/correo_usuario_label"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:textAlignment="center"
+                            android:textColor="@color/black"/>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilCorreo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/correo_electronico_hint"
+                            android:layout_marginBottom="15dp"
+                            app:startIconDrawable="@android:drawable/ic_dialog_email">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtCorreo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textEmailAddress"
+                                android:maxLines="1"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Contraseña:"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:textAlignment="center"
+                            android:textColor="@color/black"/>
+
+                        <!--Caja de Contraseña-->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilContrasena"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/contrasena_hint"
+                            android:layout_marginBottom="15dp"
+                            app:startIconDrawable="@android:drawable/ic_lock_lock"
+                            app:endIconMode="password_toggle">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtContrasena"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textPassword"
+                                android:maxLines="1"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/btnForgetPassword"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/olvidaste_contrasena"
+                            android:textStyle="italic"
+                            android:textSize="12sp"
+                            android:textAlignment="textEnd"
+                            android:textColor="#3F47FC"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btIniciarSesion"
+                            android:layout_width="match_parent"
+                            android:layout_height="55dp"
+                            android:text="@string/btn_iniciar_sesion"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#ffffff"
+                            app:cornerRadius="18dp"
+                            android:backgroundTint="@color/botones"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="15dp"
+                            android:text="@string/acceso_personal_autorizado"
+                            android:textStyle="italic"
+                            android:textSize="12sp"
+                            android:textAlignment="center"
+                            android:textColor="#A1A1A6"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView><!--MenuInicioSesion-->
+            </FrameLayout>
+
+        </LinearLayout>
+
+</ScrollView>

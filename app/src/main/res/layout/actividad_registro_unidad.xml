@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+android:id="@+id/raizRegistroUnidad" android:layout_width="match_parent" android:layout_height="match_parent"
+android:orientation="vertical" android:background="@color/cerin_surface">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp" android:orientation="vertical" android:background="@color/principal">
+<com.google.android.material.button.MaterialButton android:id="@+id/btnVolverUnidades" style="@style/Widget.MaterialComponents.Button.TextButton"
+android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Regresar" android:textColor="@color/white" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Registro de unidades"
+android:textSize="26sp" android:textStyle="bold" android:textColor="@color/white" android:accessibilityHeading="true" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+android:text="Administración de cuentas y unidades de CERIN" android:textColor="#D8E6FF" android:textSize="14sp" />
+</LinearLayout>
+<ProgressBar android:id="@+id/progresoRegistroUnidad" style="?android:attr/progressBarStyleHorizontal"
+android:layout_width="match_parent" android:layout_height="4dp" android:indeterminate="true" />
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView android:id="@+id/tvMensajeRegistroUnidad" android:layout_width="match_parent" android:layout_height="wrap_content"
+android:text="Comprobando acceso de administrador…" android:textColor="@color/cerin_secondary" android:textSize="14sp" android:accessibilityLiveRegion="polite" />
+<TextView android:id="@+id/tvCuentaRegistroUnidad" android:layout_width="match_parent" android:layout_height="wrap_content"
+android:layout_marginTop="12dp" android:textColor="@color/cerin_secondary" android:textSize="13sp"
+android:textIsSelectable="true" android:visibility="gone" />
+<com.google.android.material.button.MaterialButton android:id="@+id/btnComprobarAdministrador"
+style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comprobar acceso" />
+<com.google.android.material.card.MaterialCardView android:id="@+id/tarjetaAltaUnidad" android:layout_width="match_parent" android:layout_height="wrap_content"
+android:layout_marginTop="16dp" android:visibility="gone" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/white" app:strokeColor="@color/cerin_border" app:strokeWidth="1dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nueva unidad y cuenta"
+android:textColor="@color/principal" android:textSize="20sp" android:textStyle="bold" android:accessibilityHeading="true" />
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Nombre del responsable" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtNombreResponsable" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapWords" android:maxLines="1"  />
+</com.google.android.material.textfield.TextInputLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+android:layout_marginTop="12dp" android:text="El nombre será automático y consecutivo por servicio: policia001, policia002, ambulancia001…"
+android:textColor="@color/cerin_secondary" android:textSize="14sp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+android:text="Tipo de unidad" android:labelFor="@id/spTipoUnidad" android:textColor="@color/cerin_secondary" />
+<Spinner android:id="@+id/spTipoUnidad" android:layout_width="match_parent" android:layout_height="56dp" />
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Correo de acceso" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtCorreoUnidad" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textEmailAddress" android:maxLines="1"  />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Contraseña" app:endIconMode="password_toggle">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtClaveUnidad" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLines="1" android:saveEnabled="false" android:importantForAutofill="no" />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Confirmar contraseña" app:endIconMode="password_toggle">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtConfirmarClaveUnidad" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLines="1" android:saveEnabled="false" android:importantForAutofill="no" />
+</com.google.android.material.textfield.TextInputLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+android:text="La cuenta tendrá rol de unidad. Su ubicación se obtiene desde el teléfono al activar el turno y responder a la central."
+android:textColor="@color/cerin_secondary" android:textSize="13sp" />
+<com.google.android.material.button.MaterialButton android:id="@+id/btnRegistrarUnidad" android:layout_width="match_parent" android:layout_height="wrap_content"
+android:minHeight="56dp" android:layout_marginTop="20dp" android:text="Registrar unidad y cuenta" app:cornerRadius="12dp" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<LinearLayout android:id="@+id/seccionListaUnidades" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" android:layout_marginTop="24dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Unidades registradas"
+android:textColor="@color/principal" android:textSize="22sp" android:textStyle="bold" android:accessibilityHeading="true" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hasta 50 unidades, ordenadas por nombre. Desliza la tabla para ver todos los datos."
+android:textColor="@color/cerin_secondary" android:textSize="13sp" android:layout_marginTop="8dp" />
+<com.google.android.material.button.MaterialButton android:id="@+id/btnActualizarUnidades" style="@style/Widget.MaterialComponents.Button.TextButton"
+android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Actualizar lista" />
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/white">
+<TableLayout android:id="@+id/tablaUnidades" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</HorizontalScrollView>
+</LinearLayout>
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">CERIN Movil</string>
+    <string name="Encabezado">CERIN</string>
+    <string name="logo_cerin_desc">Logo de CERIN</string>
+    <string name="cerin_header_title">CERIN: Centro de Emergencias y Respuesta Inmediata</string>
+    <string name="iniciar_sesion_title">Iniciar Sesión</string>
+    <string name="correo_usuario_label">Correo Electronico:</string>
+    <string name="correo_electronico_hint">example@gmail.com</string>
+    <string name="contrasena_hint">Contraseña</string>
+    <string name="olvidaste_contrasena">¿Olvidaste tu contraseña?</string>
+    <string name="btn_iniciar_sesion">INICIAR SESIÓN</string>
+    <string name="acceso_personal_autorizado">Acceso exclusivo para personal autorizado</string>
+    <string name="abrir_menu">Abrir menú de navegación</string>
+    <string name="cerrar_menu">Cerrar menú de navegación</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

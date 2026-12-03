@@ -1,0 +1,22 @@
+<resources>
+    <string name="alerta_nueva_asignacion">NUEVA ASIGNACIÓN</string>
+    <string name="alerta_titulo">Alerta de emergencia</string>
+    <string name="alerta_instruccion">Revisa los datos antes de confirmar la atención.</string>
+    <string name="alerta_pendiente">Pendiente de aceptación</string>
+    <string name="alerta_prioridad_pendiente">Prioridad por confirmar</string>
+    <string name="alerta_folio_pendiente">Folio no disponible</string>
+    <string name="alerta_tipo_pendiente">Esperando información</string>
+    <string name="alerta_descripcion_pendiente">La descripción de la emergencia aparecerá aquí.</string>
+    <string name="alerta_fecha_label">Fecha del reporte</string>
+    <string name="alerta_fecha_pendiente">Fecha no disponible</string>
+    <string name="alerta_unidad_label">UNIDAD ASIGNADA</string>
+    <string name="alerta_unidad_pendiente">Unidad por confirmar</string>
+    <string name="alerta_unidad_ayuda">Unidad designada por la central</string>
+    <string name="alerta_ubicacion_label">Ubicación de la emergencia</string>
+    <string name="alerta_ubicacion_pendiente">Ubicación por confirmar</string>
+    <string name="alerta_ubicacion_ayuda">Coordenadas registradas en el reporte</string>
+    <string name="alerta_aceptar">Aceptar emergencia</string>
+    <string name="alerta_aceptacion_ayuda">Al aceptar, confirmas que tu unidad atenderá esta emergencia.</string>
+    <string name="alerta_esperando_datos">Esperando los datos de una asignación válida.</string>
+    <string name="alerta_cargando">Confirmando aceptación</string>
+</resources>
